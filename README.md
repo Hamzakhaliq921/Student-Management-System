@@ -59,7 +59,6 @@ Python 3.12, Flask, SQLite, Gunicorn, HTML/CSS/JavaScript, Git/GitHub, GitHub Ac
 ├── docker-compose.yml         # Compose deployment (Tasks 4 and 7)
 ├── .dockerignore
 ├── .gitignore
-└── screenshots/               # Evidence for each task
 ```
 
 ---
