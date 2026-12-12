@@ -1,24 +1,5 @@
 import os, sqlite3
-from flask import Flask, request, jsonify
-
-PAGE = """<!doctype html><title>Student Management System</title>
-<h1>Student Management System</h1>
-<input id=n placeholder=Name> <input id=e placeholder=Email> <input id=c placeholder=Course>
-<button onclick=add()>Add</button>
-<ul id=list></ul>
-<script>
-async function load(){let r=await fetch('/students');let d=await r.json();
- list.innerHTML=d.map(s=>`<li>${s.id}. ${s.name} (${s.email}) - ${s.course}
- <button onclick="upd(${s.id})">Update</button>
- <button onclick="del(${s.id})">Delete</button></li>`).join('')}
-async function add(){await fetch('/students',{method:'POST',headers:{'Content-Type':'application/json'},
- body:JSON.stringify({name:n.value,email:e.value,course:c.value})});load()}
-async function upd(id){let name=prompt('New name?');if(!name)return;
- await fetch('/students/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},
- body:JSON.stringify({name:name,email:e.value||'updated@mail.com',course:c.value})});load()}
-async function del(id){await fetch('/students/'+id,{method:'DELETE'});load()}
-load()
-</script>"""
+from flask import Flask, request, jsonify, render_template
 
 def create_app(db_path=None):
     app = Flask(__name__)
@@ -36,7 +17,7 @@ def create_app(db_path=None):
 
     @app.get("/")
     def index():
-        return PAGE
+        return render_template("index.html")
 
     @app.get("/students")
     def list_students():

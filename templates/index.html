@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <span class="brand__logo">SM</span>
+        <h1>Student Management System</h1>
+      </div>
+      <span class="version">v1</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats" aria-label="Summary">
+      <div class="stat"><span class="stat__label">Total students</span><span class="stat__value" id="statTotal">0</span></div>
+      <div class="stat"><span class="stat__label">Courses</span><span class="stat__value" id="statCourses">0</span></div>
+      <div class="stat"><span class="stat__label">Latest added</span><span class="stat__value stat__value--text" id="statLatest">-</span></div>
+    </section>
+
+    <section class="card">
+      <h2>Add a student</h2>
+      <form id="addForm" class="form-grid" novalidate>
+        <label>Full name
+          <input id="name" name="name" placeholder="e.g. Ayesha Khan" required>
+        </label>
+        <label>Email
+          <input id="email" name="email" type="email" placeholder="ayesha@example.com" required>
+        </label>
+        <label>Course
+          <input id="course" name="course" placeholder="e.g. Software Engineering">
+        </label>
+        <button class="btn btn--primary" type="submit">Add student</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card__head">
+        <h2>All students</h2>
+        <input id="search" class="search" type="search" placeholder="Search by name, email or course...">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Student</th><th>Course</th><th class="right">Actions</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div id="empty" class="empty" hidden>
+        <p class="empty__title">No students found</p>
+        <p>Add your first student using the form above.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="editDialog">
+    <form id="editForm" method="dialog" class="dialog__body">
+      <h2>Edit student</h2>
+      <input type="hidden" id="editId">
+      <label>Full name <input id="editName" required></label>
+      <label>Email <input id="editEmail" type="email" required></label>
+      <label>Course <input id="editCourse"></label>
+      <div class="dialog__actions">
+        <button class="btn" type="button" id="editCancel">Cancel</button>
+        <button class="btn btn--primary" type="submit">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
