@@ -1,0 +1,27 @@
+- name: Configure Student App environment
+  hosts: local
+  become: true
+  tasks:
+    - name: Install dependencies
+      ansible.builtin.apt:
+        name:
+          - git
+          - curl
+          - python3-pip
+        state: present
+        update_cache: true
+
+    - name: Create application directory
+      ansible.builtin.file:
+        path: /opt/student-app
+        state: directory
+        mode: "0755"
+
+    - name: Configure application environment file
+      ansible.builtin.copy:
+        dest: /opt/student-app/app.env
+        content: |
+          APP_ENV=production
+          DB_PATH=/data/students.db
+          PORT=5000
+        mode: "0644"
